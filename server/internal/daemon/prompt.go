@@ -2,6 +2,7 @@ package daemon
 
 import (
 	"fmt"
+	"os"
 	"strings"
 )
 
@@ -9,12 +10,46 @@ import (
 // Keep this minimal — detailed instructions live in CLAUDE.md / AGENTS.md
 // injected by execenv.InjectRuntimeConfig.
 func BuildPrompt(task Task) string {
-	if task.ChatSessionID != "" {
-		return buildChatPrompt(task)
+	var body string
+	switch {
+	case task.ChatSessionID != "":
+		body = buildChatPrompt(task)
+	case task.TriggerCommentID != "":
+		body = buildCommentPrompt(task)
+	default:
+		body = buildDefaultPrompt(task)
 	}
-	if task.TriggerCommentID != "" {
-		return buildCommentPrompt(task)
+	if directive := languageDirective(task.Locale); directive != "" {
+		body += "\n" + directive + "\n"
 	}
+	return body
+}
+
+// resolveLocale returns the effective locale, falling back to the daemon
+// environment when a per-task locale is not provided. This lets self-hosters
+// pin a default AI language without modifying the API request flow.
+func resolveLocale(taskLocale string) string {
+	if taskLocale != "" {
+		return taskLocale
+	}
+	return os.Getenv("MULTICA_AI_LOCALE")
+}
+
+// languageDirective returns a one-line system-prompt addendum instructing the
+// agent to reply in the given locale. Returns "" for empty/unknown values so
+// existing English-only behavior is preserved when nothing is set.
+func languageDirective(taskLocale string) string {
+	switch resolveLocale(taskLocale) {
+	case "ko":
+		return "[LANGUAGE] 사용자 응답, 댓글, 커밋 메시지 등 사용자에게 보여지는 모든 자연어는 한국어로 작성하세요. 코드와 식별자는 영어를 유지하세요."
+	case "en":
+		return "[LANGUAGE] Respond to the user in English. Keep code and identifiers in English."
+	default:
+		return ""
+	}
+}
+
+func buildDefaultPrompt(task Task) string {
 	var b strings.Builder
 	b.WriteString("You are running as a local coding agent for a Multica workspace.\n\n")
 	fmt.Fprintf(&b, "Your assigned issue ID is: %s\n\n", task.IssueID)

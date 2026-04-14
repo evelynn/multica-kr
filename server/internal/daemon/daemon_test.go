@@ -119,6 +119,41 @@ func TestBuildPromptCommentTriggeredNoContent(t *testing.T) {
 	}
 }
 
+func TestBuildPromptKoreanLocale(t *testing.T) {
+	t.Parallel()
+
+	prompt := BuildPrompt(Task{
+		IssueID: "test-id",
+		Locale:  "ko",
+		Agent:   &AgentData{Name: "Test"},
+	})
+
+	if !strings.Contains(prompt, "[LANGUAGE]") {
+		t.Fatal("prompt missing language directive")
+	}
+	if !strings.Contains(prompt, "한국어") {
+		t.Fatal("Korean directive missing the Korean word for language")
+	}
+}
+
+func TestBuildPromptNoLocaleNoDirective(t *testing.T) {
+	t.Setenv("MULTICA_AI_LOCALE", "")
+
+	prompt := BuildPrompt(Task{IssueID: "test-id", Agent: &AgentData{Name: "Test"}})
+	if strings.Contains(prompt, "[LANGUAGE]") {
+		t.Fatal("prompt should NOT contain language directive when no locale set")
+	}
+}
+
+func TestBuildPromptLocaleEnvFallback(t *testing.T) {
+	t.Setenv("MULTICA_AI_LOCALE", "ko")
+
+	prompt := BuildPrompt(Task{IssueID: "test-id", Agent: &AgentData{Name: "Test"}})
+	if !strings.Contains(prompt, "한국어") {
+		t.Fatal("expected Korean directive from MULTICA_AI_LOCALE env var")
+	}
+}
+
 func TestIsWorkspaceNotFoundError(t *testing.T) {
 	t.Parallel()
 
