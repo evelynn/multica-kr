@@ -8,9 +8,9 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/logger"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
-	"github.com/multica-ai/multica/server/pkg/protocol"
+	"github.com/evelynn/multica-kr/server/internal/logger"
+	db "github.com/evelynn/multica-kr/server/pkg/db/generated"
+	"github.com/evelynn/multica-kr/server/pkg/protocol"
 )
 
 type InboxItemResponse struct {
