@@ -4,18 +4,18 @@ import { BookOpen, Terminal, Rocket, Code } from "lucide-react";
 export const baseOptions: BaseLayoutProps = {
   nav: {
     title: (
-      <span className="font-semibold text-base">Multica Docs</span>
+      <span className="font-semibold text-base">Multica 문서</span>
     ),
   },
   links: [
     {
-      text: "Documentation",
+      text: "문서",
       url: "/docs",
       active: "nested-url",
     },
     {
       text: "GitHub",
-      url: "https://github.com/multica-ai/multica",
+      url: "https://github.com/evelynn/multica-kr",
     },
     {
       text: "Cloud",

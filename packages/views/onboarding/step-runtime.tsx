@@ -7,6 +7,7 @@ import { Button } from "@multica/ui/components/ui/button";
 import { Card, CardContent } from "@multica/ui/components/ui/card";
 import { useWSEvent } from "@multica/core/realtime";
 import { api } from "@multica/core/api";
+import { useTranslation } from "@multica/core/i18n";
 import { ProviderLogo } from "../runtimes/components/provider-logo";
 import {
   runtimeListOptions,
@@ -15,10 +16,8 @@ import {
 
 const CLOUD_HOST = "multica.ai";
 
-const INSTALL_STEP = {
-  label: "Install the Multica CLI",
-  cmd: "curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash",
-};
+const INSTALL_CMD =
+  "curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash";
 
 function isCloudEnvironment(): boolean {
   if (typeof window === "undefined") return true;
@@ -76,14 +75,15 @@ export function StepRuntime({
   wsId: string;
   onNext: () => void;
 }) {
+  const { t } = useTranslation();
   const qc = useQueryClient();
 
   const setupSteps = useMemo(
     () => [
-      INSTALL_STEP,
-      { label: "Set up and start the daemon", cmd: buildSetupCommand() },
+      { label: t.onboarding.runtimeInstallCli, cmd: INSTALL_CMD },
+      { label: t.onboarding.runtimeSetupStart, cmd: buildSetupCommand() },
     ],
-    [],
+    [t.onboarding.runtimeInstallCli, t.onboarding.runtimeSetupStart],
   );
 
   const { data: runtimes = [] } = useQuery(runtimeListOptions(wsId));
@@ -100,12 +100,10 @@ export function StepRuntime({
     <div className="flex w-full max-w-xl flex-col items-center gap-8">
       <div className="text-center">
         <h1 className="text-3xl font-semibold tracking-tight">
-          Connect a Runtime
+          {t.onboarding.runtimeTitle}
         </h1>
         <p className="mt-2 text-muted-foreground">
-          Install the CLI and run the setup command below to connect your
-          machine. The daemon auto-detects agent CLIs (Claude Code, Codex,
-          etc.) on your PATH.
+          {t.onboarding.runtimeSubtitle}
         </p>
       </div>
 
@@ -127,8 +125,7 @@ export function StepRuntime({
             </div>
           ))}
           <p className="pt-1 text-xs text-muted-foreground">
-            The setup command handles authentication, configuration, and daemon
-            startup — all in one step.
+            {t.onboarding.runtimeSetupNote}
           </p>
         </CardContent>
       </Card>
@@ -140,15 +137,16 @@ export function StepRuntime({
             <>
               <div className="h-2 w-2 rounded-full bg-success" />
               <span className="font-medium">
-                {runtimes.length} runtime{runtimes.length > 1 ? "s" : ""}{" "}
-                connected
+                {runtimes.length === 1
+                  ? t.onboarding.runtimeConnectedOne
+                  : t.onboarding.runtimeConnectedMany(runtimes.length)}
               </span>
             </>
           ) : (
             <>
               <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
               <span className="text-muted-foreground">
-                Waiting for connection...
+                {t.onboarding.runtimeWaiting}
               </span>
             </>
           )}
@@ -197,7 +195,7 @@ export function StepRuntime({
 
       {/* Actions */}
       <Button className="w-full" size="lg" onClick={onNext}>
-        {hasRuntimes ? "Continue" : "Skip for now"}
+        {hasRuntimes ? t.onboarding.runtimeContinue : t.onboarding.runtimeSkip}
       </Button>
     </div>
   );
