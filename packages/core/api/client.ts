@@ -66,6 +66,7 @@ import type {
 } from "../types";
 import { type Logger, noopLogger } from "../logger";
 import { createRequestId } from "../utils";
+import { getEffectiveAiLocale } from "../i18n";
 
 export interface ApiClientOptions {
   logger?: Logger;
@@ -128,6 +129,9 @@ export class ApiClient {
     if (this.workspaceId) headers["X-Workspace-ID"] = this.workspaceId;
     const csrf = this.readCsrfToken();
     if (csrf) headers["X-CSRF-Token"] = csrf;
+    // Forward the user's preferred AI response language so the daemon can
+    // inject a matching language directive into agent system prompts.
+    headers["X-User-Locale"] = getEffectiveAiLocale();
     return headers;
   }
 

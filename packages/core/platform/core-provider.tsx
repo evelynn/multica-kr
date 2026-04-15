@@ -6,6 +6,7 @@ import { setApiInstance } from "../api";
 import { createAuthStore, registerAuthStore } from "../auth";
 import { createWorkspaceStore, registerWorkspaceStore } from "../workspace";
 import { createChatStore, registerChatStore } from "../chat";
+import { createLocaleStore, registerLocaleStore, LocaleProvider } from "../i18n";
 import { WSProvider } from "../realtime";
 import { QueryProvider } from "../provider";
 import { createLogger } from "../logger";
@@ -20,6 +21,7 @@ let initialized = false;
 let authStore: ReturnType<typeof createAuthStore>;
 let workspaceStore: ReturnType<typeof createWorkspaceStore>;
 let chatStore: ReturnType<typeof createChatStore>;
+let localeStore: ReturnType<typeof createLocaleStore>;
 function initCore(
   apiBaseUrl: string,
   storage: StorageAdapter,
@@ -55,6 +57,9 @@ function initCore(
   chatStore = createChatStore({ storage });
   registerChatStore(chatStore);
 
+  localeStore = createLocaleStore(storage);
+  registerLocaleStore(localeStore);
+
   initialized = true;
 }
 
@@ -74,17 +79,19 @@ export function CoreProvider({
 
   return (
     <QueryProvider>
-      <AuthInitializer onLogin={onLogin} onLogout={onLogout} storage={storage} cookieAuth={cookieAuth}>
-        <WSProvider
-          wsUrl={wsUrl}
-          authStore={authStore}
-          workspaceStore={workspaceStore}
-          storage={storage}
-          cookieAuth={cookieAuth}
-        >
-          {children}
-        </WSProvider>
-      </AuthInitializer>
+      <LocaleProvider store={localeStore}>
+        <AuthInitializer onLogin={onLogin} onLogout={onLogout} storage={storage} cookieAuth={cookieAuth}>
+          <WSProvider
+            wsUrl={wsUrl}
+            authStore={authStore}
+            workspaceStore={workspaceStore}
+            storage={storage}
+            cookieAuth={cookieAuth}
+          >
+            {children}
+          </WSProvider>
+        </AuthInitializer>
+      </LocaleProvider>
     </QueryProvider>
   );
 }
