@@ -8,6 +8,10 @@ ifneq ($(wildcard $(ENV_FILE)),)
 include $(ENV_FILE)
 endif
 
+# 한국어 배포판 기본 로케일/시간대
+TZ ?= Asia/Seoul
+LANG ?= ko_KR.UTF-8
+
 POSTGRES_DB ?= multica
 POSTGRES_USER ?= multica
 POSTGRES_PASSWORD ?= multica
@@ -62,26 +66,26 @@ selfhost:
 	done
 	@if curl -sf http://localhost:$${PORT:-8080}/health > /dev/null 2>&1; then \
 		echo ""; \
-		echo "✓ Multica is running!"; \
-		echo "  Frontend: http://localhost:$${FRONTEND_PORT:-3000}"; \
-		echo "  Backend:  http://localhost:$${PORT:-8080}"; \
+		echo "✓ Multica가 실행 중입니다!"; \
+		echo "  프론트엔드: http://localhost:$${FRONTEND_PORT:-3000}"; \
+		echo "  백엔드:    http://localhost:$${PORT:-8080}"; \
 		echo ""; \
-		echo "Log in with any email + verification code: 888888"; \
+		echo "아무 이메일 + 인증 코드 888888 로 로그인할 수 있습니다"; \
 		echo ""; \
-		echo "Next — install the CLI and connect your machine:"; \
-		echo "  brew install multica-ai/tap/multica"; \
+		echo "다음 단계 — CLI 설치 후 기기를 연결하세요:"; \
+		echo "  brew install evelynn/tap/multica-kr"; \
 		echo "  multica setup self-host"; \
 	else \
 		echo ""; \
-		echo "Services are still starting. Check logs:"; \
+		echo "서비스가 아직 시작 중입니다. 로그 확인:"; \
 		echo "  docker compose -f docker-compose.selfhost.yml logs"; \
 	fi
 
-# Stop all Docker Compose self-host services
+# 모든 Docker Compose 셀프호스트 서비스 중지
 selfhost-stop:
-	@echo "==> Stopping Multica services..."
+	@echo "==> Multica 서비스를 중지합니다..."
 	docker compose -f docker-compose.selfhost.yml down
-	@echo "✓ All services stopped."
+	@echo "✓ 모든 서비스가 중지되었습니다."
 
 # ---------- One-click commands ----------
 

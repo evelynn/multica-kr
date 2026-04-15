@@ -1,14 +1,14 @@
-# Self-hosting Docker Compose — starts PostgreSQL, backend, and frontend.
+# 셀프호스팅용 Docker Compose (한국어 배포판) — PostgreSQL, 백엔드, 프론트엔드를 시작합니다.
 #
-# Usage:
+# 사용법:
 #   cp .env.example .env
-#   # Edit .env — change JWT_SECRET at minimum
+#   # .env 를 편집하세요 — 최소한 JWT_SECRET 은 반드시 변경
 #   docker compose -f docker-compose.selfhost.yml up -d
 #
-# Frontend: http://localhost:3000
-# Backend:  http://localhost:8080 (also used by CLI/daemon)
+# 프론트엔드: http://localhost:3000
+# 백엔드:    http://localhost:8080 (CLI/데몬에서도 사용)
 
-name: multica
+name: multica-kr
 
 services:
   postgres:
@@ -17,6 +17,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-multica}
       POSTGRES_USER: ${POSTGRES_USER:-multica}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-multica}
+      TZ: ${TZ:-Asia/Seoul}
+      LANG: ${LANG:-ko_KR.UTF-8}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
@@ -37,6 +39,9 @@ services:
     ports:
       - "${PORT:-8080}:8080"
     environment:
+      TZ: ${TZ:-Asia/Seoul}
+      LANG: ${LANG:-ko_KR.UTF-8}
+      LC_ALL: ${LC_ALL:-ko_KR.UTF-8}
       DATABASE_URL: postgres://${POSTGRES_USER:-multica}:${POSTGRES_PASSWORD:-multica}@postgres:5432/${POSTGRES_DB:-multica}?sslmode=disable
       PORT: "8080"
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
@@ -69,6 +74,8 @@ services:
       - "${FRONTEND_PORT:-3000}:3000"
     environment:
       HOSTNAME: "0.0.0.0"
+      TZ: ${TZ:-Asia/Seoul}
+      LANG: ${LANG:-ko_KR.UTF-8}
 
 volumes:
   pgdata:
