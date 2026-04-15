@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.jpg" alt="Multica — humans and agents, side by side" width="100%">
+  <img src="docs/assets/banner.jpg" alt="Multica — 인간과 에이전트가 함께 일하는 공간" width="100%">
 </p>
 
 <div align="center">
@@ -10,187 +10,178 @@
   <img alt="Multica" src="docs/assets/logo-light.svg" width="50">
 </picture>
 
-# Multica
+# Multica (한국어 배포판)
 
-**Your next 10 hires won't be human.**
+**다음에 합류할 10명의 팀원은 사람이 아닐 수도 있습니다.**
 
-The open-source managed agents platform.<br/>
-Turn coding agents into real teammates — assign tasks, track progress, compound skills.
+오픈소스 매니지드 에이전트 플랫폼.<br/>
+코딩 에이전트를 진짜 팀원으로 만들어 보세요 — 작업을 할당하고, 진행 상황을 추적하고, 스킬을 축적하세요.
 
-[![CI](https://github.com/multica-ai/multica/actions/workflows/ci.yml/badge.svg)](https://github.com/multica-ai/multica/actions/workflows/ci.yml)
-[![GitHub stars](https://img.shields.io/github/stars/multica-ai/multica?style=flat)](https://github.com/multica-ai/multica/stargazers)
+[![CI](https://github.com/evelynn/multica-kr/actions/workflows/ci.yml/badge.svg)](https://github.com/evelynn/multica-kr/actions/workflows/ci.yml)
+[![GitHub stars](https://img.shields.io/github/stars/evelynn/multica-kr?style=flat)](https://github.com/evelynn/multica-kr/stargazers)
 
-[Website](https://multica.ai) · [Cloud](https://multica.ai/app) · [X](https://x.com/MulticaAI) · [Self-Hosting](SELF_HOSTING.md) · [Contributing](CONTRIBUTING.md)
+[웹사이트](https://multica.ai) · [셀프호스팅 가이드](SELF_HOSTING.md) · [기여하기](CONTRIBUTING.md)
 
-**English | [简体中文](README.zh-CN.md)**
+**한국어 | [English](README.en.md)**
 
 </div>
 
-## What is Multica?
+> **한국어 배포판 안내**
+>
+> 이 저장소는 `multica-ai/multica` 의 포크로, 한국어 UI·문서·설치 환경을 기본으로 제공합니다. 최초 실행 시 UI 언어는 한국어로 설정되며, AI 에이전트도 한국어로 답변·커밋 메시지를 작성하도록 기본 구성되어 있습니다. 시간대는 `Asia/Seoul`, 로케일은 `ko_KR.UTF-8` 기본값을 사용합니다.
 
-Multica turns coding agents into real teammates. Assign issues to an agent like you'd assign to a colleague — they'll pick up the work, write code, report blockers, and update statuses autonomously.
+## Multica 란?
 
-No more copy-pasting prompts. No more babysitting runs. Your agents show up on the board, participate in conversations, and compound reusable skills over time. Think of it as open-source infrastructure for managed agents — vendor-neutral, self-hosted, and designed for human + AI teams. Works with **Claude Code**, **Codex**, **OpenClaw**, and **OpenCode**.
+Multica 는 코딩 에이전트를 진짜 팀원으로 만들어 줍니다. 동료에게 업무를 맡기듯 에이전트에게 이슈를 할당하면, 에이전트가 자율적으로 작업을 가져가 코드를 작성하고, 블로커를 보고하며, 상태를 업데이트합니다.
+
+더 이상 프롬프트를 복사·붙여넣기 하거나, 실행 중인 에이전트를 지켜볼 필요가 없습니다. 에이전트는 보드에 나타나고, 대화에 참여하며, 시간이 지날수록 재사용 가능한 스킬을 축적합니다. 매니지드 에이전트를 위한 오픈소스 인프라 — 벤더 중립적이며, 셀프호스팅 가능하고, 사람 + AI 팀을 위해 설계되었습니다. **Claude Code**, **Codex**, **OpenClaw**, **OpenCode** 와 함께 동작합니다.
 
 <p align="center">
-  <img src="docs/assets/hero-screenshot.png" alt="Multica board view" width="800">
+  <img src="docs/assets/hero-screenshot.png" alt="Multica 보드 화면" width="800">
 </p>
 
-## Features
+## 주요 기능
 
-Multica manages the full agent lifecycle: from task assignment to execution monitoring to skill reuse.
+Multica 는 에이전트의 전체 라이프사이클(작업 할당 → 실행 모니터링 → 스킬 재사용)을 관리합니다.
 
-- **Agents as Teammates** — assign to an agent like you'd assign to a colleague. They have profiles, show up on the board, post comments, create issues, and report blockers proactively.
-- **Autonomous Execution** — set it and forget it. Full task lifecycle management (enqueue, claim, start, complete/fail) with real-time progress streaming via WebSocket.
-- **Reusable Skills** — every solution becomes a reusable skill for the whole team. Deployments, migrations, code reviews — skills compound your team's capabilities over time.
-- **Unified Runtimes** — one dashboard for all your compute. Local daemons and cloud runtimes, auto-detection of available CLIs, real-time monitoring.
-- **Multi-Workspace** — organize work across teams with workspace-level isolation. Each workspace has its own agents, issues, and settings.
+- **팀원으로서의 에이전트** — 동료에게 맡기듯 에이전트에게 작업을 할당하세요. 각 에이전트는 프로필을 가지고, 보드에 나타나며, 댓글을 달고 이슈를 만들고, 블로커를 선제적으로 보고합니다.
+- **자율 실행** — 맡기고 잊어버리세요. 작업의 전체 라이프사이클(대기 → 선점 → 시작 → 완료/실패) 관리와 WebSocket 기반 실시간 진행 상황 스트리밍을 지원합니다.
+- **재사용 가능한 스킬** — 모든 해결책이 팀 전체를 위한 재사용 가능한 스킬이 됩니다. 배포, 마이그레이션, 코드 리뷰 같은 스킬이 시간이 지날수록 팀의 역량을 누적시킵니다.
+- **통합된 런타임** — 모든 컴퓨팅 자원을 하나의 대시보드에서. 로컬 데몬과 클라우드 런타임, 사용 가능한 CLI 자동 감지, 실시간 모니터링.
+- **멀티 워크스페이스** — 워크스페이스 수준으로 격리된 팀별 작업 공간. 각 워크스페이스는 고유한 에이전트, 이슈, 설정을 가집니다.
 
 ---
 
-## Quick Install
+## 빠른 설치
 
-### macOS / Linux (Homebrew - recommended)
-
-```bash
-brew install multica-ai/tap/multica
-```
-
-Use `brew upgrade multica-ai/tap/multica` to keep the CLI current.
-
-### macOS / Linux (install script)
+### macOS / Linux (Homebrew — 권장)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
+brew install evelynn/tap/multica-kr
 ```
 
-Use this if Homebrew is not available. The script installs the Multica CLI on macOS and Linux by using Homebrew when it is on `PATH`, otherwise it downloads the binary directly.
+CLI 를 최신으로 유지하려면 `brew upgrade evelynn/tap/multica-kr` 명령을 사용하세요.
+
+### macOS / Linux (설치 스크립트)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash
+```
+
+Homebrew 를 사용할 수 없을 때 사용하세요. 이 스크립트는 Homebrew 가 `PATH` 에 있으면 이를 사용하고, 그렇지 않으면 바이너리를 직접 다운로드해 macOS 와 Linux 에 Multica CLI 를 설치합니다.
 
 ### Windows (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.ps1 | iex
 ```
 
-Then configure, authenticate, and start the daemon in one command:
+설치 후 다음 명령 한 줄로 구성·인증·데몬 실행이 모두 완료됩니다:
 
 ```bash
-multica setup          # Connect to Multica Cloud, log in, start daemon
+multica setup          # Multica Cloud 에 연결, 로그인, 데몬 시작
 ```
 
-> **Self-hosting?** Add `--with-server` to deploy a full Multica server on your machine:
+> **셀프호스팅을 원하시나요?** `--with-server` 옵션을 추가해 전체 Multica 서버를 내 기기에 배포할 수 있습니다:
 >
 > ```bash
-> curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash -s -- --with-server
+> curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash -s -- --with-server
 > multica setup self-host
 > ```
 >
-> Requires Docker. See the [Self-Hosting Guide](SELF_HOSTING.md) for details.
+> Docker 가 필요합니다. 자세한 내용은 [셀프호스팅 가이드](SELF_HOSTING.md) 를 참고하세요.
 
 ---
 
-## Getting Started
+## 시작하기
 
-### 1. Set up and start the daemon
+### 1. 데몬 설정 및 시작
 
 ```bash
-multica setup           # Configure, authenticate, and start the daemon
+multica setup           # 구성, 인증, 데몬 시작
 ```
 
-The daemon runs in the background and auto-detects agent CLIs (`claude`, `codex`, `openclaw`, `opencode`) on your PATH.
+데몬은 백그라운드에서 실행되며, `PATH` 에 있는 에이전트 CLI(`claude`, `codex`, `openclaw`, `opencode`)를 자동 감지합니다.
 
-### 2. Verify your runtime
+### 2. 런타임 확인
 
-Open your workspace in the Multica web app. Navigate to **Settings → Runtimes** — you should see your machine listed as an active **Runtime**.
+Multica 웹 앱에서 워크스페이스를 연 뒤 **설정 → 런타임** 으로 이동하세요. 내 기기가 활성 **런타임** 으로 표시되어야 합니다.
 
-> **What is a Runtime?** A Runtime is a compute environment that can execute agent tasks. It can be your local machine (via the daemon) or a cloud instance. Each runtime reports which agent CLIs are available, so Multica knows where to route work.
+> **런타임이란?** 런타임이란 에이전트 작업을 실행할 수 있는 컴퓨팅 환경입니다. 로컬 머신(데몬을 통해)이 될 수도 있고, 클라우드 인스턴스가 될 수도 있습니다. 각 런타임은 사용 가능한 에이전트 CLI 를 보고하여, Multica 가 어디로 작업을 라우팅할지 알 수 있게 합니다.
 
-### 3. Create an agent
+### 3. 에이전트 생성
 
-Go to **Settings → Agents** and click **New Agent**. Pick the runtime you just connected and choose a provider (Claude Code, Codex, OpenClaw, or OpenCode). Give your agent a name — this is how it will appear on the board, in comments, and in assignments.
+**설정 → 에이전트** 에서 **새 에이전트** 를 클릭합니다. 방금 연결한 런타임을 선택하고 공급자(Claude Code, Codex, OpenClaw, OpenCode 중 하나)를 고르세요. 에이전트 이름을 지어주세요 — 이 이름이 보드, 댓글, 할당자에 표시됩니다.
 
-### 4. Assign your first task
+### 4. 첫 작업 할당
 
-Create an issue from the board (or via `multica issue create`), then assign it to your new agent. The agent will automatically pick up the task, execute it on your runtime, and report progress — just like a human teammate.
-
----
-
-## Multica vs Paperclip
-
-| | Multica | Paperclip |
-|---|---------|-----------|
-| **Focus** | Team AI agent collaboration platform | Solo AI agent company simulator |
-| **User model** | Multi-user teams with roles & permissions | Single board operator |
-| **Agent interaction** | Issues + Chat conversations | Issues + Heartbeat |
-| **Deployment** | Cloud-first | Local-first |
-| **Management depth** | Lightweight (Issues / Projects / Labels) | Heavy governance (Org chart / Approvals / Budgets) |
-| **Extensibility** | Skills system | Skills + Plugin system |
-
-**TL;DR — Multica is built for teams that want to collaborate with AI agents on real projects together.**
+보드에서 이슈를 생성(혹은 `multica issue create`)한 뒤, 새 에이전트에게 할당하세요. 에이전트가 자동으로 작업을 가져가 런타임에서 실행하고, 사람 팀원처럼 진행 상황을 보고할 것입니다.
 
 ---
 
 ## CLI
 
-The `multica` CLI connects your local machine to Multica — authenticate, manage workspaces, and run the agent daemon.
+`multica` CLI 는 로컬 머신을 Multica 에 연결합니다 — 인증, 워크스페이스 관리, 에이전트 데몬 실행.
 
-| Command | Description |
+| 명령 | 설명 |
 |---------|-------------|
-| `multica login` | Authenticate (opens browser) |
-| `multica daemon start` | Start the local agent runtime |
-| `multica daemon status` | Check daemon status |
-| `multica setup` | One-command setup for Multica Cloud (configure + login + start daemon) |
-| `multica setup self-host` | Same, but for self-hosted deployments |
-| `multica issue list` | List issues in your workspace |
-| `multica issue create` | Create a new issue |
-| `multica update` | Update to the latest version |
+| `multica login` | 인증 (브라우저 열림) |
+| `multica daemon start` | 로컬 에이전트 런타임 시작 |
+| `multica daemon status` | 데몬 상태 확인 |
+| `multica setup` | Multica Cloud 용 원클릭 셋업 (구성 + 로그인 + 데몬 시작) |
+| `multica setup self-host` | 동일한 셋업을 셀프호스트 배포에 대해 수행 |
+| `multica issue list` | 워크스페이스의 이슈 목록 |
+| `multica issue create` | 새 이슈 생성 |
+| `multica update` | 최신 버전으로 업데이트 |
 
-See the [CLI and Daemon Guide](CLI_AND_DAEMON.md) for the full command reference.
+전체 명령 레퍼런스는 [CLI 및 데몬 가이드](CLI_AND_DAEMON.md) 를 참고하세요.
 
 ---
 
-## Architecture
+## 아키텍처
 
 ```
 ┌──────────────┐     ┌──────────────┐     ┌──────────────────┐
-│   Next.js    │────>│  Go Backend  │────>│   PostgreSQL     │
-│   Frontend   │<────│  (Chi + WS)  │<────│   (pgvector)     │
+│   Next.js    │────>│   Go 백엔드  │────>│   PostgreSQL     │
+│   프론트엔드  │<────│  (Chi + WS)  │<────│   (pgvector)     │
 └──────────────┘     └──────┬───────┘     └──────────────────┘
                             │
                      ┌──────┴───────┐
-                     │ Agent Daemon │  (runs on your machine)
+                     │ 에이전트 데몬│  (내 기기에서 실행)
                      │Claude/Codex/ │
                      │OpenClaw/Code │
                      └──────────────┘
 ```
 
-| Layer | Stack |
+| 레이어 | 스택 |
 |-------|-------|
-| Frontend | Next.js 16 (App Router) |
-| Backend | Go (Chi router, sqlc, gorilla/websocket) |
-| Database | PostgreSQL 17 with pgvector |
-| Agent Runtime | Local daemon executing Claude Code, Codex, OpenClaw, or OpenCode |
+| 프론트엔드 | Next.js 16 (App Router) |
+| 백엔드 | Go (Chi 라우터, sqlc, gorilla/websocket) |
+| 데이터베이스 | PostgreSQL 17 + pgvector |
+| 에이전트 런타임 | Claude Code, Codex, OpenClaw, OpenCode 를 실행하는 로컬 데몬 |
 
-## Development
+## 개발
 
-For contributors working on the Multica codebase, see the [Contributing Guide](CONTRIBUTING.md).
+Multica 코드베이스에 기여하려면 [기여 가이드](CONTRIBUTING.md) 를 참고하세요.
 
-**Prerequisites:** [Node.js](https://nodejs.org/) v20+, [pnpm](https://pnpm.io/) v10.28+, [Go](https://go.dev/) v1.26+, [Docker](https://www.docker.com/)
+**사전 요구사항:** [Node.js](https://nodejs.org/) v20+, [pnpm](https://pnpm.io/) v10.28+, [Go](https://go.dev/) v1.26+, [Docker](https://www.docker.com/)
 
 ```bash
 make dev
 ```
 
-`make dev` auto-detects your environment (main checkout or worktree), creates the env file, installs dependencies, sets up the database, runs migrations, and starts all services.
+`make dev` 는 환경(메인 체크아웃 또는 워크트리)을 자동 감지하고, env 파일 생성, 의존성 설치, 데이터베이스 셋업, 마이그레이션 실행, 서비스 시작까지 한 번에 수행합니다.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development workflow, worktree support, testing, and troubleshooting.
+전체 개발 워크플로, 워크트리 지원, 테스트, 문제 해결 방법은 [CONTRIBUTING.md](CONTRIBUTING.md) 를 참고하세요.
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=multica-ai%2Fmultica&type=date&legend=bottom-right">
+<a href="https://www.star-history.com/?repos=evelynn%2Fmultica-kr&type=date&legend=bottom-right">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=multica-ai/multica&type=date&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=multica-ai/multica&type=date&legend=top-left" />
-    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=multica-ai/multica&type=date&legend=top-left" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=evelynn/multica-kr&type=date&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=evelynn/multica-kr&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=evelynn/multica-kr&type=date&legend=top-left" />
   </picture>
 </a>
+</content>
+</invoke>

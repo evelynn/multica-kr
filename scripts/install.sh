@@ -1,23 +1,26 @@
 #!/usr/bin/env bash
-# Multica installer — installs the CLI and optionally provisions a self-host server.
+# Multica 설치 프로그램 (한국어 배포판) — CLI를 설치하고 선택적으로 셀프호스트 서버를 구성합니다.
 #
-# Install / upgrade CLI only:
-#   curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash
+# CLI 설치 / 업그레이드만 수행:
+#   curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash
 #
-# Install CLI + provision self-host server:
-#   curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash -s -- --with-server
+# CLI 설치 + 셀프호스트 서버 구성:
+#   curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash -s -- --with-server
 #
-# After installation, run `multica setup` to configure your environment.
+# 설치가 끝나면 `multica setup` 명령으로 환경을 구성하세요.
 #
 set -euo pipefail
 
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-REPO_URL="https://github.com/multica-ai/multica.git"
-REPO_WEB_URL="https://github.com/multica-ai/multica"  # without .git, for GitHub web APIs
-INSTALL_DIR="${MULTICA_INSTALL_DIR:-$HOME/.multica/server}"
-BREW_PACKAGE="multica-ai/tap/multica"
+REPO_URL="https://github.com/evelynn/multica-kr.git"
+REPO_WEB_URL="https://github.com/evelynn/multica-kr"  # without .git, for GitHub web APIs
+INSTALL_DIR="${MULTICA_INSTALL_DIR:-$HOME/.multica-kr/server}"
+BREW_PACKAGE="evelynn/tap/multica-kr"
+# 기본 로케일/시간대 (한국어 배포판)
+export LANG="${LANG:-ko_KR.UTF-8}"
+export TZ="${TZ:-Asia/Seoul}"
 
 # Colors (disabled when not a terminal)
 if [ -t 1 ] || [ -t 2 ]; then
@@ -46,9 +49,9 @@ detect_os() {
     Darwin) OS="darwin" ;;
     Linux)  OS="linux" ;;
     MINGW*|MSYS*|CYGWIN*)
-            fail "This script does not support Windows. Use the PowerShell installer instead:
-  irm https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.ps1 | iex" ;;
-    *)      fail "Unsupported operating system: $(uname -s). Multica supports macOS, Linux, and Windows." ;;
+            fail "이 스크립트는 Windows를 지원하지 않습니다. PowerShell 설치 프로그램을 사용하세요:
+  irm https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.ps1 | iex" ;;
+    *)      fail "지원하지 않는 운영체제입니다: $(uname -s). Multica는 macOS, Linux, Windows를 지원합니다." ;;
   esac
 
   ARCH="$(uname -m)"
@@ -56,7 +59,7 @@ detect_os() {
     x86_64)  ARCH="amd64" ;;
     aarch64) ARCH="arm64" ;;
     arm64)   ARCH="arm64" ;;
-    *)       fail "Unsupported architecture: $ARCH" ;;
+    *)       fail "지원하지 않는 아키텍처입니다: $ARCH" ;;
   esac
 }
 
@@ -64,40 +67,40 @@ detect_os() {
 # CLI Installation
 # ---------------------------------------------------------------------------
 install_cli_brew() {
-  info "Installing Multica CLI via Homebrew..."
-  if ! brew tap multica-ai/tap 2>/dev/null; then
-    fail "Failed to add Homebrew tap. Check your network connection."
+  info "Homebrew를 통해 Multica CLI를 설치합니다..."
+  if ! brew tap evelynn/tap 2>/dev/null; then
+    fail "Homebrew tap 추가에 실패했습니다. 네트워크 연결을 확인하세요."
   fi
   # brew install exits non-zero if already installed on older Homebrew versions
   if ! brew install "$BREW_PACKAGE" 2>/dev/null; then
     if brew list "$BREW_PACKAGE" >/dev/null 2>&1; then
-      ok "Multica CLI already installed via Homebrew"
+      ok "Multica CLI가 이미 Homebrew로 설치되어 있습니다"
     else
-      fail "Failed to install multica via Homebrew."
+      fail "Homebrew를 통한 multica 설치에 실패했습니다."
     fi
   else
-    ok "Multica CLI installed via Homebrew"
+    ok "Homebrew를 통해 Multica CLI를 설치했습니다"
   fi
 }
 
 install_cli_binary() {
-  info "Installing Multica CLI from GitHub Releases..."
+  info "GitHub Releases에서 Multica CLI를 설치합니다..."
 
-  # Get latest release tag
+  # 최신 릴리스 태그 가져오기
   local latest
   latest=$(curl -sI "$REPO_WEB_URL/releases/latest" 2>/dev/null | grep -i '^location:' | sed 's/.*tag\///' | tr -d '\r\n' || true)
   if [ -z "$latest" ]; then
-    fail "Could not determine latest release. Check your network connection."
+    fail "최신 릴리스를 확인할 수 없습니다. 네트워크 연결을 확인하세요."
   fi
 
-  local url="https://github.com/multica-ai/multica/releases/download/${latest}/multica_${OS}_${ARCH}.tar.gz"
+  local url="https://github.com/evelynn/multica-kr/releases/download/${latest}/multica_${OS}_${ARCH}.tar.gz"
   local tmp_dir
   tmp_dir=$(mktemp -d)
 
-  info "Downloading $url ..."
+  info "다운로드 중: $url ..."
   if ! curl -fsSL "$url" -o "$tmp_dir/multica.tar.gz"; then
     rm -rf "$tmp_dir"
-    fail "Failed to download CLI binary."
+    fail "CLI 바이너리 다운로드에 실패했습니다."
   fi
 
   tar -xzf "$tmp_dir/multica.tar.gz" -C "$tmp_dir" multica
@@ -121,7 +124,7 @@ install_cli_binary() {
   fi
 
   rm -rf "$tmp_dir"
-  ok "Multica CLI installed to $bin_dir/multica"
+  ok "Multica CLI가 $bin_dir/multica 에 설치되었습니다"
 }
 
 add_to_path() {
@@ -129,7 +132,7 @@ add_to_path() {
   local line="export PATH=\"$dir:\$PATH\""
   for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
     if [ -f "$rc" ] && ! grep -qF "$dir" "$rc"; then
-      printf '\n# Added by Multica installer\n%s\n' "$line" >> "$rc"
+      printf '\n# Multica 설치 프로그램이 추가함\n%s\n' "$line" >> "$rc"
     fi
   done
 }
@@ -140,35 +143,35 @@ get_latest_version() {
 }
 
 upgrade_cli_brew() {
-  info "Upgrading Multica CLI via Homebrew..."
+  info "Homebrew를 통해 Multica CLI를 업그레이드합니다..."
   brew update 2>/dev/null || true
   if brew upgrade "$BREW_PACKAGE" 2>/dev/null; then
-    ok "Multica CLI upgraded via Homebrew"
+    ok "Homebrew를 통해 Multica CLI를 업그레이드했습니다"
   else
     # brew upgrade exits non-zero if already up to date
-    ok "Multica CLI is already the latest version"
+    ok "Multica CLI가 이미 최신 버전입니다"
   fi
 }
 
 install_cli() {
   if command_exists multica; then
     local current_ver
-    # `multica version` outputs "multica v0.1.13 (commit: abc1234)" — extract just the version
+    # `multica version` 출력 예: "multica v0.1.13 (commit: abc1234)" — 버전만 추출
     current_ver=$(multica version 2>/dev/null | awk '{print $2}' || echo "unknown")
 
     local latest_ver
     latest_ver=$(get_latest_version)
 
-    # Normalize: strip leading 'v' for comparison
+    # 정규화: 비교를 위해 앞의 'v' 제거
     local current_cmp="${current_ver#v}"
     local latest_cmp="${latest_ver#v}"
 
     if [ -z "$latest_ver" ] || [ "$current_cmp" = "$latest_cmp" ]; then
-      ok "Multica CLI is up to date ($current_ver)"
+      ok "Multica CLI가 최신 상태입니다 ($current_ver)"
       return 0
     fi
 
-    info "Multica CLI $current_ver installed, latest is $latest_ver — upgrading..."
+    info "설치된 Multica CLI $current_ver, 최신 버전 $latest_ver — 업그레이드 중..."
     if command_exists brew && brew list "$BREW_PACKAGE" >/dev/null 2>&1; then
       upgrade_cli_brew
     else
@@ -177,7 +180,7 @@ install_cli() {
 
     local new_ver
     new_ver=$(multica version 2>/dev/null | awk '{print $2}' || echo "unknown")
-    ok "Multica CLI upgraded ($current_ver → $new_ver)"
+    ok "Multica CLI 업그레이드 완료 ($current_ver → $new_ver)"
     return 0
   fi
 
@@ -187,9 +190,9 @@ install_cli() {
     install_cli_binary
   fi
 
-  # Verify
+  # 검증
   if ! command_exists multica; then
-    fail "CLI installed but 'multica' not found on PATH. You may need to restart your shell."
+    fail "CLI는 설치되었으나 'multica' 명령을 PATH에서 찾을 수 없습니다. 셸을 다시 시작해 보세요."
   fi
 }
 
@@ -199,41 +202,41 @@ install_cli() {
 check_docker() {
   if ! command_exists docker; then
     printf "\n"
-    fail "Docker is not installed. Multica self-hosting requires Docker and Docker Compose.
+    fail "Docker가 설치되어 있지 않습니다. Multica 셀프호스팅에는 Docker와 Docker Compose가 필요합니다.
 
-Install Docker:
+Docker 설치:
   macOS:  https://docs.docker.com/desktop/install/mac-install/
   Linux:  https://docs.docker.com/engine/install/
 
-After installing Docker, re-run this script with --with-server."
+Docker 설치 후 이 스크립트를 --with-server 옵션으로 다시 실행하세요."
   fi
 
   if ! docker info >/dev/null 2>&1; then
-    fail "Docker is installed but not running. Please start Docker and re-run this script."
+    fail "Docker는 설치되어 있지만 실행 중이 아닙니다. Docker를 실행한 뒤 스크립트를 다시 실행하세요."
   fi
 
-  ok "Docker is available"
+  ok "Docker 사용 가능"
 }
 
 # ---------------------------------------------------------------------------
 # Server setup (self-host / --with-server)
 # ---------------------------------------------------------------------------
 setup_server() {
-  info "Setting up Multica server..."
+  info "Multica 서버를 설정합니다..."
 
   if [ -d "$INSTALL_DIR/.git" ]; then
-    info "Updating existing installation at $INSTALL_DIR..."
+    info "$INSTALL_DIR 의 기존 설치를 업데이트합니다..."
     cd "$INSTALL_DIR"
     git fetch origin main --depth 1 2>/dev/null || true
     git reset --hard origin/main 2>/dev/null || true
   else
-    info "Cloning Multica repository..."
+    info "Multica 저장소를 복제합니다..."
     if ! command_exists git; then
-      fail "Git is not installed. Please install git and re-run."
+      fail "Git이 설치되어 있지 않습니다. Git을 설치한 뒤 다시 실행하세요."
     fi
-    # Remove leftover directory from a previously interrupted clone
+    # 이전에 중단된 clone 의 잔여 디렉터리를 제거
     if [ -d "$INSTALL_DIR" ]; then
-      warn "Removing incomplete installation at $INSTALL_DIR..."
+      warn "불완전한 설치 디렉터리를 제거합니다: $INSTALL_DIR..."
       rm -rf "$INSTALL_DIR"
     fi
     mkdir -p "$(dirname "$INSTALL_DIR")"
@@ -241,11 +244,11 @@ setup_server() {
     cd "$INSTALL_DIR"
   fi
 
-  ok "Repository ready at $INSTALL_DIR"
+  ok "저장소 준비 완료: $INSTALL_DIR"
 
-  # Generate .env if needed
+  # 필요 시 .env 생성
   if [ ! -f .env ]; then
-    info "Creating .env with random JWT_SECRET..."
+    info "무작위 JWT_SECRET 과 함께 .env 를 생성합니다..."
     cp .env.example .env
     local jwt
     jwt=$(openssl rand -hex 32)
@@ -254,17 +257,17 @@ setup_server() {
     else
       sed -i "s/^JWT_SECRET=.*/JWT_SECRET=$jwt/" .env
     fi
-    ok "Generated .env with random JWT_SECRET"
+    ok ".env 생성 완료 (무작위 JWT_SECRET 적용)"
   else
-    ok "Using existing .env"
+    ok "기존 .env 를 사용합니다"
   fi
 
-  # Start Docker Compose
-  info "Starting Multica services (this may take a few minutes on first run)..."
+  # Docker Compose 시작
+  info "Multica 서비스를 시작합니다 (최초 실행 시 수 분 소요될 수 있습니다)..."
   docker compose -f docker-compose.selfhost.yml up -d --build
 
-  # Wait for health check
-  info "Waiting for backend to be ready..."
+  # 헬스 체크 대기
+  info "백엔드가 준비될 때까지 기다리는 중..."
   local ready=false
   for i in $(seq 1 45); do
     if curl -sf http://localhost:8080/health >/dev/null 2>&1; then
@@ -275,9 +278,9 @@ setup_server() {
   done
 
   if [ "$ready" = true ]; then
-    ok "Multica server is running"
+    ok "Multica 서버가 실행 중입니다"
   else
-    warn "Server is still starting. You can check logs with:"
+    warn "서버가 아직 시작 중입니다. 다음 명령으로 로그를 확인할 수 있습니다:"
     echo "  cd $INSTALL_DIR && docker compose -f docker-compose.selfhost.yml logs"
     echo ""
   fi
@@ -289,7 +292,7 @@ setup_server() {
 # ---------------------------------------------------------------------------
 run_default() {
   printf "\n"
-  printf "${BOLD}  Multica — Installer${RESET}\n"
+  printf "${BOLD}  Multica — 설치 프로그램 (한국어 배포판)${RESET}\n"
   printf "\n"
 
   detect_os
@@ -297,16 +300,16 @@ run_default() {
 
   printf "\n"
   printf "${BOLD}${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
-  printf "${BOLD}${GREEN}  ✓ Multica CLI is ready!${RESET}\n"
+  printf "${BOLD}${GREEN}  ✓ Multica CLI 준비 완료!${RESET}\n"
   printf "${BOLD}${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
   printf "\n"
-  printf "  ${BOLD}Next: configure your environment${RESET}\n"
+  printf "  ${BOLD}다음 단계: 환경을 구성하세요${RESET}\n"
   printf "\n"
-  printf "     ${CYAN}multica setup${RESET}                # Connect to Multica Cloud (multica.ai)\n"
-  printf "     ${CYAN}multica setup self-host${RESET}       # Connect to a self-hosted server\n"
+  printf "     ${CYAN}multica setup${RESET}                # Multica Cloud (multica.ai) 에 연결\n"
+  printf "     ${CYAN}multica setup self-host${RESET}       # 셀프호스트 서버에 연결\n"
   printf "\n"
-  printf "  ${BOLD}Self-hosting?${RESET} Install the server first:\n"
-  printf "     curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash -s -- --with-server\n"
+  printf "  ${BOLD}셀프호스팅이 필요하신가요?${RESET} 먼저 서버를 설치하세요:\n"
+  printf "     curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash -s -- --with-server\n"
   printf "\n"
 }
 
@@ -315,8 +318,8 @@ run_default() {
 # ---------------------------------------------------------------------------
 run_with_server() {
   printf "\n"
-  printf "${BOLD}  Multica — Self-Host Installer${RESET}\n"
-  printf "  Provisioning server infrastructure + installing CLI\n"
+  printf "${BOLD}  Multica — 셀프호스트 설치 프로그램 (한국어 배포판)${RESET}\n"
+  printf "  서버 인프라 구성 + CLI 설치\n"
   printf "\n"
 
   detect_os
@@ -326,21 +329,21 @@ run_with_server() {
 
   printf "\n"
   printf "${BOLD}${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
-  printf "${BOLD}${GREEN}  ✓ Multica server is running and CLI is ready!${RESET}\n"
+  printf "${BOLD}${GREEN}  ✓ Multica 서버가 실행 중이며 CLI 준비 완료!${RESET}\n"
   printf "${BOLD}${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}\n"
   printf "\n"
-  printf "  ${BOLD}Frontend:${RESET}  http://localhost:3000\n"
-  printf "  ${BOLD}Backend:${RESET}   http://localhost:8080\n"
-  printf "  ${BOLD}Server at:${RESET} %s\n" "$INSTALL_DIR"
+  printf "  ${BOLD}프론트엔드:${RESET}  http://localhost:3000\n"
+  printf "  ${BOLD}백엔드:${RESET}     http://localhost:8080\n"
+  printf "  ${BOLD}서버 경로:${RESET}   %s\n" "$INSTALL_DIR"
   printf "\n"
-  printf "  ${BOLD}Next: configure your CLI to connect${RESET}\n"
+  printf "  ${BOLD}다음 단계: CLI를 서버에 연결하도록 구성${RESET}\n"
   printf "\n"
-  printf "     ${CYAN}multica setup self-host${RESET}   # Configure + authenticate + start daemon\n"
+  printf "     ${CYAN}multica setup self-host${RESET}   # 구성 + 인증 + 데몬 시작\n"
   printf "\n"
-  printf "  Default verification code: ${BOLD}888888${RESET}\n"
+  printf "  기본 인증 코드: ${BOLD}888888${RESET}\n"
   printf "\n"
-  printf "  ${BOLD}To stop all services:${RESET}\n"
-  printf "     curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash -s -- --stop\n"
+  printf "  ${BOLD}모든 서비스를 중지하려면:${RESET}\n"
+  printf "     curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash -s -- --stop\n"
   printf "\n"
 }
 
@@ -349,22 +352,22 @@ run_with_server() {
 # ---------------------------------------------------------------------------
 run_stop() {
   printf "\n"
-  info "Stopping Multica services..."
+  info "Multica 서비스를 중지합니다..."
 
   if [ -d "$INSTALL_DIR" ]; then
     cd "$INSTALL_DIR"
     if [ -f docker-compose.selfhost.yml ]; then
       docker compose -f docker-compose.selfhost.yml down
-      ok "Docker services stopped"
+      ok "Docker 서비스 중지 완료"
     else
-      warn "No docker-compose.selfhost.yml found at $INSTALL_DIR"
+      warn "$INSTALL_DIR 에 docker-compose.selfhost.yml 파일이 없습니다"
     fi
   else
-    warn "No Multica installation found at $INSTALL_DIR"
+    warn "$INSTALL_DIR 에 Multica 설치본을 찾을 수 없습니다"
   fi
 
   if command_exists multica; then
-    multica daemon stop 2>/dev/null && ok "Daemon stopped" || true
+    multica daemon stop 2>/dev/null && ok "데몬 중지 완료" || true
   fi
 
   printf "\n"
@@ -382,16 +385,16 @@ main() {
       --local)       mode="with-server" ;;  # backwards compat alias
       --stop)        mode="stop" ;;
       --help|-h)
-        echo "Usage: install.sh [--with-server | --stop]"
+        echo "사용법: install.sh [--with-server | --stop]"
         echo ""
-        echo "  (default)       Install / upgrade the Multica CLI"
-        echo "  --with-server   Install CLI + provision a self-host server (Docker)"
-        echo "  --stop          Stop a self-hosted installation"
+        echo "  (기본)          Multica CLI 설치 / 업그레이드"
+        echo "  --with-server   CLI 설치 + 셀프호스트 서버 구성 (Docker)"
+        echo "  --stop          셀프호스트 설치본 중지"
         echo ""
-        echo "After installation, run 'multica setup' to configure your environment."
+        echo "설치 후 'multica setup' 명령으로 환경을 구성하세요."
         exit 0
         ;;
-      *) warn "Unknown option: $1" ;;
+      *) warn "알 수 없는 옵션: $1" ;;
     esac
     shift
   done

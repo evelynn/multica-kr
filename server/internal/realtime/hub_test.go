@@ -11,7 +11,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/gorilla/websocket"
-	"github.com/multica-ai/multica/server/internal/auth"
+	"github.com/evelynn/multica-kr/server/internal/auth"
 )
 
 const testWorkspaceID = "test-workspace"

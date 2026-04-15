@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/multica-ai/multica/server/internal/cli"
-	"github.com/multica-ai/multica/server/internal/daemon/repocache"
+	"github.com/evelynn/multica-kr/server/internal/cli"
+	"github.com/evelynn/multica-kr/server/internal/daemon/repocache"
 )
 
 // HealthResponse is returned by the daemon's local health endpoint.

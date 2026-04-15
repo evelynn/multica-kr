@@ -13,10 +13,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/multica-ai/multica/server/internal/events"
-	"github.com/multica-ai/multica/server/internal/realtime"
-	"github.com/multica-ai/multica/server/internal/service"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
+	"github.com/evelynn/multica-kr/server/internal/events"
+	"github.com/evelynn/multica-kr/server/internal/realtime"
+	"github.com/evelynn/multica-kr/server/internal/service"
+	db "github.com/evelynn/multica-kr/server/pkg/db/generated"
 )
 
 var testHandler *Handler

@@ -2,41 +2,53 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useWorkspaceStore } from "@multica/core/workspace";
+import { useTranslation } from "@multica/core/i18n";
 import type { Agent } from "@multica/core/types";
+import { StepLanguage } from "./step-language";
 import { StepWorkspace } from "./step-workspace";
 import { StepRuntime } from "./step-runtime";
 import { StepAgent } from "./step-agent";
 import { StepComplete } from "./step-complete";
 
-const STEPS = [
-  { label: "Workspace" },
-  { label: "Runtime" },
-  { label: "Agent" },
-  { label: "Get Started" },
-] as const;
-
 export interface OnboardingWizardProps {
   onComplete: () => void;
 }
 
+// Step indices:
+// 0 = Language, 1 = Workspace, 2 = Runtime, 3 = Agent, 4 = Complete
+const LAST_STEP = 4;
+
 export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
+  const { t } = useTranslation();
+  // If the workspace already exists (user returning mid-flow), start at the
+  // Runtime step and skip Language/Workspace.
   const [step, setStep] = useState(() =>
-    useWorkspaceStore.getState().workspace ? 1 : 0,
+    useWorkspaceStore.getState().workspace ? 2 : 0,
   );
   const [createdAgent, setCreatedAgent] = useState<Agent | null>(null);
 
   const wsId = useWorkspaceStore((s) => s.workspace?.id) ?? null;
 
+  const STEPS = [
+    { label: t.onboarding.stepLanguage },
+    { label: t.onboarding.stepWorkspace },
+    { label: t.onboarding.stepRuntime },
+    { label: t.onboarding.stepAgent },
+    { label: t.onboarding.stepComplete },
+  ] as const;
+
   useEffect(() => {
-    if (step === 0 && wsId) {
-      setStep(1);
+    // If a workspace appears (e.g. after StepWorkspace completes) while we're
+    // still on Language/Workspace, advance to Runtime.
+    if (step <= 1 && wsId) {
+      setStep(2);
     }
   }, [step, wsId]);
 
-  const startWorkspaceSetup = useCallback(() => setStep(1), []);
+  const startWorkspaceSetup = useCallback(() => setStep(2), []);
 
   const next = useCallback(
-    () => setStep((s) => Math.min(s + 1, STEPS.length - 1)),
+    () => setStep((s) => Math.min(s + 1, LAST_STEP)),
     [],
   );
 
@@ -91,18 +103,19 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
 
       {/* Step content */}
       <div className="flex flex-1 items-center justify-center px-6 py-12">
-        {step === 0 && <StepWorkspace onNext={startWorkspaceSetup} />}
-        {step === 1 && wsId && (
+        {step === 0 && <StepLanguage onNext={next} />}
+        {step === 1 && <StepWorkspace onNext={startWorkspaceSetup} />}
+        {step === 2 && wsId && (
           <StepRuntime wsId={wsId} onNext={next} />
         )}
-        {step === 2 && wsId && (
+        {step === 3 && wsId && (
           <StepAgent
             wsId={wsId}
             onNext={next}
             onAgentCreated={setCreatedAgent}
           />
         )}
-        {step === 3 && wsId && (
+        {step === 4 && wsId && (
           <StepComplete
             wsId={wsId}
             agent={createdAgent}

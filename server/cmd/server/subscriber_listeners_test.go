@@ -5,11 +5,11 @@ import (
 	"testing"
 
 	"github.com/jackc/pgx/v5/pgtype"
-	"github.com/multica-ai/multica/server/internal/events"
-	"github.com/multica-ai/multica/server/internal/handler"
-	"github.com/multica-ai/multica/server/internal/util"
-	db "github.com/multica-ai/multica/server/pkg/db/generated"
-	"github.com/multica-ai/multica/server/pkg/protocol"
+	"github.com/evelynn/multica-kr/server/internal/events"
+	"github.com/evelynn/multica-kr/server/internal/handler"
+	"github.com/evelynn/multica-kr/server/internal/util"
+	db "github.com/evelynn/multica-kr/server/pkg/db/generated"
+	"github.com/evelynn/multica-kr/server/pkg/protocol"
 )
 
 // subscriberTest helpers — reuse the integration test fixtures from TestMain

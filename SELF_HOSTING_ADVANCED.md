@@ -1,4 +1,25 @@
-# Self-Hosting — Advanced Configuration
+# 셀프호스팅 — 고급 설정
+
+> **한국어 배포판 요약**
+>
+> 이 문서는 셀프호스트 Multica 배포의 고급 설정을 다룹니다. 빠른 시작 가이드는 [SELF_HOSTING.md](SELF_HOSTING.md) 를 참고하세요.
+>
+> **주요 주제:**
+>
+> - 환경 변수 전체 레퍼런스 (`DATABASE_URL`, `JWT_SECRET`, `RESEND_API_KEY` 등)
+> - 이메일 공급자 설정 (Resend) — 프로덕션 인증에 필수
+> - S3 / CloudFront 첨부파일 스토리지 구성
+> - Nginx/Caddy 등 리버스 프록시 설정
+> - Docker 없이 수동 셋업 (바이너리 실행 + PostgreSQL 직접 구성)
+> - Google OAuth 연동
+>
+> **한국어 배포판 기본값:** `TZ=Asia/Seoul`, `LANG=ko_KR.UTF-8` 이 `.env.example` 과 `docker-compose.selfhost.yml` 에 미리 설정되어 있습니다.
+>
+> 세부 명령과 설정 예시는 아래 영문 레퍼런스를 참고하세요.
+
+---
+
+## English Reference
 
 This document covers advanced configuration for self-hosted Multica deployments. For the quick start guide, see [SELF_HOSTING.md](SELF_HOSTING.md).
 

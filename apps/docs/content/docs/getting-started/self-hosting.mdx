@@ -1,7 +1,9 @@
 ---
-title: Self-Hosting Guide
-description: Deploy Multica on your own infrastructure.
+title: 셀프호스팅 가이드
+description: 내 인프라에 Multica 배포하기.
 ---
+
+> **한국어 배포판 안내:** 한국어 UI 와 `Asia/Seoul` 시간대, `ko_KR.UTF-8` 로케일이 기본 설정되어 있습니다. 루트 `SELF_HOSTING.md` 에 한국어 요약이 있습니다.
 
 ## Architecture Overview
 
@@ -25,7 +27,7 @@ Two commands to set up everything:
 
 ```bash
 # Install CLI + provision self-host server
-curl -fsSL https://raw.githubusercontent.com/multica-ai/multica/main/scripts/install.sh | bash -s -- --with-server
+curl -fsSL https://raw.githubusercontent.com/evelynn/multica-kr/main/scripts/install.sh | bash -s -- --with-server
 
 # Configure CLI, authenticate, and start the daemon
 multica setup self-host
@@ -34,7 +36,7 @@ multica setup self-host
 This clones the repo, starts all services, installs the CLI, and configures it for localhost. Then open http://localhost:3000 — log in with any email + code **`888888`**.
 
 <Callout>
-If the self-host server is already running and you only need the CLI on a macOS/Linux machine, install it with Homebrew: `brew install multica-ai/tap/multica`.
+If the self-host server is already running and you only need the CLI on a macOS/Linux machine, install it with Homebrew: `brew install evelynn/tap/multica-kr`.
 </Callout>
 
 <Callout>
@@ -46,7 +48,7 @@ For a step-by-step setup, see below.
 ### Step 1 — Start the Server
 
 ```bash
-git clone https://github.com/multica-ai/multica.git
+git clone https://github.com/evelynn/multica-kr.git
 cd multica
 make selfhost
 ```
@@ -77,7 +79,7 @@ The daemon runs on your local machine (not inside Docker). It detects installed 
 ### a) Install the CLI and an AI agent
 
 ```bash
-brew install multica-ai/tap/multica
+brew install evelynn/tap/multica-kr
 ```
 
 You also need at least one AI agent CLI:

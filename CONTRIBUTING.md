@@ -1,4 +1,21 @@
-# Contributing Guide
+# 기여 가이드
+
+> **한국어 배포판 요약**
+>
+> 이 저장소에 기여하려면:
+> 1. Node.js 20+, pnpm 10.28+, Go 1.26+, Docker 를 설치
+> 2. `git clone https://github.com/evelynn/multica-kr.git && cd multica-kr`
+> 3. `make dev` — 자동으로 환경을 구성하고 모든 서비스를 시작합니다
+> 4. 변경 후 `make check` 로 전체 검증 실행
+> 5. 원자적 커밋(`feat(scope):`, `fix(scope):` 등)으로 PR 제출
+>
+> 상세한 워크플로, 워크트리 지원, 테스트 가이드, 문제 해결은 아래 영문 원본을 참고하세요.
+>
+> 아키텍처 규칙과 코딩 컨벤션은 루트 `CLAUDE.md` 가 단일 신뢰 소스입니다.
+
+---
+
+## English Reference
 
 This guide documents the local development workflow for contributors working on the Multica codebase.
 

@@ -15,6 +15,14 @@ vi.mock("@multica/core/workspace", () => ({
   ),
 }));
 
+vi.mock("./step-language", () => ({
+  StepLanguage: ({ onNext }: { onNext: () => void }) => (
+    <button type="button" onClick={onNext}>
+      Finish language
+    </button>
+  ),
+}));
+
 vi.mock("./step-workspace", () => ({
   StepWorkspace: ({ onNext }: { onNext: () => void }) => (
     <button type="button" onClick={onNext}>
@@ -44,8 +52,18 @@ describe("OnboardingWizard", () => {
     mockWorkspaceState.workspace = null;
   });
 
-  it("starts at workspace creation when no workspace exists", () => {
+  it("starts at language selection when no workspace exists", () => {
     render(<OnboardingWizard onComplete={vi.fn()} />);
+
+    expect(
+      screen.getByRole("button", { name: "Finish language" }),
+    ).toBeInTheDocument();
+  });
+
+  it("advances to workspace creation after selecting a language", () => {
+    render(<OnboardingWizard onComplete={vi.fn()} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Finish language" }));
 
     expect(
       screen.getByRole("button", { name: "Finish workspace" }),
@@ -64,7 +82,7 @@ describe("OnboardingWizard", () => {
     const { rerender } = render(<OnboardingWizard onComplete={vi.fn()} />);
 
     expect(
-      screen.getByRole("button", { name: "Finish workspace" }),
+      screen.getByRole("button", { name: "Finish language" }),
     ).toBeInTheDocument();
 
     mockWorkspaceState.workspace = { id: "ws-456" };
@@ -77,6 +95,9 @@ describe("OnboardingWizard", () => {
 
   it("does not skip runtime when workspace creation also switches workspace", () => {
     render(<OnboardingWizard onComplete={vi.fn()} />);
+
+    // Advance through the language step first.
+    fireEvent.click(screen.getByRole("button", { name: "Finish language" }));
 
     mockWorkspaceState.workspace = { id: "ws-789" };
     fireEvent.click(screen.getByRole("button", { name: "Finish workspace" }));

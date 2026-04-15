@@ -14,7 +14,7 @@ import { Readable } from "stream";
 // release is at first run.
 
 const GITHUB_LATEST_BASE =
-  "https://github.com/multica-ai/multica/releases/latest/download";
+  "https://github.com/evelynn/multica-kr/releases/latest/download";
 
 function platformAssetName(): string {
   const osMap: Record<string, string> = {

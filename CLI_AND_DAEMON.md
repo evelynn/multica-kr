@@ -1,4 +1,24 @@
-# CLI and Agent Daemon Guide
+# CLI 및 에이전트 데몬 가이드
+
+> **한국어 배포판 요약**
+>
+> `multica` CLI 는 내 로컬 머신을 Multica 에 연결합니다. 인증, 워크스페이스 관리, 이슈 트래킹을 담당하며, AI 작업을 로컬에서 실행하는 에이전트 데몬을 구동합니다.
+>
+> **주요 명령:**
+>
+> - `brew install evelynn/tap/multica-kr` — 설치
+> - `multica setup` — Multica Cloud 에 연결 (구성 + 로그인 + 데몬 시작)
+> - `multica setup self-host` — 셀프호스트 서버에 연결
+> - `multica daemon start` / `stop` / `status` / `logs` — 데몬 제어
+> - `multica issue list` / `create` / `assign` — 이슈 관리
+> - `multica workspace list` / `switch` — 워크스페이스 관리
+> - `multica update` — 최신 버전으로 업데이트
+>
+> 전체 플래그, 환경 변수, 문제 해결 가이드는 아래 영문 원본(레퍼런스)을 참고하세요.
+
+---
+
+## English Reference
 
 The `multica` CLI connects your local machine to Multica. It handles authentication, workspace management, issue tracking, and runs the agent daemon that executes AI tasks locally.
 
@@ -7,13 +27,13 @@ The `multica` CLI connects your local machine to Multica. It handles authenticat
 ### Homebrew (macOS/Linux)
 
 ```bash
-brew install multica-ai/tap/multica
+brew install evelynn/tap/multica-kr
 ```
 
 ### Build from Source
 
 ```bash
-git clone https://github.com/multica-ai/multica.git
+git clone https://github.com/evelynn/multica-kr.git
 cd multica
 make build
 cp server/bin/multica /usr/local/bin/multica
@@ -22,7 +42,7 @@ cp server/bin/multica /usr/local/bin/multica
 ### Update
 
 ```bash
-brew upgrade multica-ai/tap/multica
+brew upgrade evelynn/tap/multica-kr
 ```
 
 For install script or manual installs, use:

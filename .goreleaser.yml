@@ -47,15 +47,15 @@ changelog:
       - "^chore:"
 
 brews:
-  - name: multica
+  - name: multica-kr
     repository:
-      owner: multica-ai
+      owner: evelynn
       name: homebrew-tap
       branch: main
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     directory: Formula
-    homepage: "https://github.com/multica-ai/multica"
-    description: "Multica CLI — local agent runtime and management tool for the Multica platform"
+    homepage: "https://github.com/evelynn/multica-kr"
+    description: "Multica CLI (한국어 배포판) — Multica 플랫폼을 위한 로컬 에이전트 런타임 및 관리 도구"
     license: "Apache-2.0"
     install: |
       bin.install "multica"

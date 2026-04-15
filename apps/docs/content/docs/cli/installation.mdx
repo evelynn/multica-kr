@@ -1,20 +1,22 @@
 ---
-title: CLI Installation
-description: Install the Multica CLI and start the agent daemon.
+title: CLI 설치
+description: Multica CLI 설치 및 에이전트 데몬 시작.
 ---
+
+> **한국어 배포판 안내:** Homebrew 명령은 `brew install evelynn/tap/multica-kr` 입니다. 한국어 설치 가이드 원문은 루트 `CLI_INSTALL.md` 에 있습니다.
 
 ## Installation
 
 ### Homebrew (macOS/Linux)
 
 ```bash
-brew install multica-ai/tap/multica
+brew install evelynn/tap/multica-kr
 ```
 
 ### Build from Source
 
 ```bash
-git clone https://github.com/multica-ai/multica.git
+git clone https://github.com/evelynn/multica-kr.git
 cd multica
 make build
 cp server/bin/multica /usr/local/bin/multica
@@ -34,11 +36,11 @@ if [ "$ARCH" = "x86_64" ]; then
 fi
 
 # Get the latest release tag from GitHub
-LATEST=$(curl -sI https://github.com/multica-ai/multica/releases/latest \
+LATEST=$(curl -sI https://github.com/evelynn/multica-kr/releases/latest \
   | grep -i '^location:' | sed 's/.*tag\///' | tr -d '\r\n')
 
 # Download and extract
-curl -sL "https://github.com/multica-ai/multica/releases/download/${LATEST}/multica_${OS}_${ARCH}.tar.gz" \
+curl -sL "https://github.com/evelynn/multica-kr/releases/download/${LATEST}/multica_${OS}_${ARCH}.tar.gz" \
   -o /tmp/multica.tar.gz
 tar -xzf /tmp/multica.tar.gz -C /tmp multica
 sudo mv /tmp/multica /usr/local/bin/multica
@@ -48,7 +50,7 @@ rm /tmp/multica.tar.gz
 ### Update
 
 ```bash
-brew upgrade multica-ai/tap/multica
+brew upgrade evelynn/tap/multica-kr
 ```
 
 For install script or manual installs, use:
